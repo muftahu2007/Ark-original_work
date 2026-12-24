@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797901806494,
+      "tag": "0000_restore_storefront_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797901818399,
+      "tag": "0001_limit_role_helper_access",
+      "breakpoints": true
+    }
+  ]
+}

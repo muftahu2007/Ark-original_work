@@ -1,0 +1,6 @@
+import { createServerFn } from "@tanstack/react-start";
+
+export const getCatalog = createServerFn({ method: "GET" }).handler(async () => {
+  const { fetchPublicCatalog } = await import("./catalog.server");
+  return fetchPublicCatalog();
+});

@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.wrangler
+pnpm-lock.yaml
+package-lock.json
+bun.lock
+src/routeTree.gen.ts
+src/integrations/supabase/types.ts
+src/integrations/supabase/auth-attacher.ts
+src/integrations/supabase/auth-middleware.ts
+src/integrations/supabase/client.server.ts
+docs/security/pending-migration.sql

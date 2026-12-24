@@ -1,0 +1,108 @@
+{
+  "source": "code-archive",
+  "source_artifact": "lovable-project-190073d4-2734-4b0f-8763-95da6285bed5-2026-12-22.zip",
+  "capabilities": [
+    {
+      "capability": "application code and routes",
+      "source": "TanStack Start app with storefront, category/search/product/cart/admin routes",
+      "outcome": "migrate",
+      "status": "verified_in_preview",
+      "next_action": "The source routes and storefront code are restored; real product-detail browsing still awaits the source records."
+    },
+    {
+      "capability": "database schema",
+      "source": "Supabase migrations define profiles, user_roles, categories, products, product_images, site_settings, and audit_log",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "The original catalogue, settings, account, role, and audit schema is in Lovable Cloud; no sample catalogue rows were added."
+    },
+    {
+      "capability": "application records",
+      "source": "No CSV/JSON record export included in the archive",
+      "outcome": "migrate",
+      "status": "catalogue_imported",
+      "next_action": "3 categories and 12 products restored from the archive seed; site_settings, profiles and user_roles still await the owner export."
+    },
+    {
+      "capability": "auth identities",
+      "source": "Supabase Auth users are referenced by profiles and user_roles; no user export included",
+      "outcome": "migrate",
+      "status": "awaiting_source_export",
+      "next_action": "After the preview, request a staff identity export with original user IDs and emails; migrate to verified first-login/password setup before granting access."
+    },
+    {
+      "capability": "authorization and staff roles",
+      "source": "Admin/Staff model with protected user_roles and policies in source migrations",
+      "outcome": "migrate",
+      "status": "implemented_waiting_for_accounts",
+      "next_action": "The Admin/Staff model and access rules are restored; verify actual staff access after source identity/profile/role records are supplied."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "No product photo exports included; source uses private Supabase Storage for product and category photos",
+      "outcome": "migrate",
+      "status": "partially_imported",
+      "next_action": "10 of 24 original photos stored at seed/* and linked to their products. 14 still missing (tucson, lexus, kaftan, slides, blender, cookware, kettle)."
+    },
+    {
+      "capability": "external providers",
+      "source": "WhatsApp links and Google Fonts; Supabase database/auth/storage belongs to the source backend",
+      "outcome": "preserve",
+      "status": "partially_preserved",
+      "next_action": "WhatsApp enquiry code and fonts are preserved. The archive had no real WhatsApp number/email, so live contact targets await source settings."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Public product-photo endpoint under /api/public/photos/*",
+      "outcome": "migrate",
+      "status": "verified_in_preview",
+      "next_action": "Photo handler serves linked photos (200) and refuses unlinked paths (404)."
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "None detected in the source routes or provider integrations",
+      "outcome": "none_detected",
+      "status": "none_detected",
+      "next_action": "The inspected archive exposed no callback or webhook routes."
+    },
+    {
+      "capability": "schedules",
+      "source": "No scheduled tasks detected",
+      "outcome": "none_detected",
+      "status": "none_detected",
+      "next_action": "The inspected archive contained no scheduled tasks."
+    },
+    {
+      "capability": "secrets",
+      "source": "Archive scan excluded .env; source references SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY, and optional Lovable cron secrets",
+      "outcome": "replace_or_preserve_securely",
+      "status": "source_values_excluded",
+      "next_action": "The archive .env was excluded; only the new Cloud runtime config is used, with no source secret values copied."
+    },
+    {
+      "capability": "cutover",
+      "source": "No source host/domain information supplied",
+      "outcome": "pending",
+      "status": "not_requested",
+      "next_action": "No production domain or source host was provided, and this request did not ask for a production cutover."
+    },
+    {
+      "capability": "verification",
+      "source": "Source tests cover catalogue and routing behavior; no live data/backend credentials supplied",
+      "outcome": "pending",
+      "status": "partially_verified",
+      "next_action": "Build and browser preview checks passed and 10 tests passed; the editor preview logs one injected hydration warning. Real-product routes, WhatsApp destination, migrated accounts, and imported photo bytes remain unverified until source exports arrive."
+    },
+    {
+      "capability": "homepage hero video",
+      "source": "Earlier roadmap task; generated clip was not included in the archive",
+      "outcome": "recreate",
+      "status": "verified_in_preview",
+      "next_action": "Six-second silent loop plays with a pause button; stays paused on the still for reduced-motion visitors."
+    }
+  ],
+  "verification_notes": {
+    "automated_tests": "10 passed",
+    "browser": "Desktop/mobile hero video plays and pauses; reduced-motion keeps the still; /search, /cart, /admin load; first-run Admin setup screen shown."
+  }
+}

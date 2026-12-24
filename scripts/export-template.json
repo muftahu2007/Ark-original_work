@@ -1,0 +1,51 @@
+{
+  "siteSettings": {
+    "business_name": "GLOBAL ARK RESOURCES",
+    "description": "Quality for Everyday Living. Excellence for Business.",
+    "whatsapp_number": "",
+    "enquiry_greeting": "Hello! I’m interested in",
+    "chat_greeting": "Hello! I’d like to ask about your products.",
+    "address": "",
+    "email": "",
+    "homepage_banner": "Quality for Everyday Living. Excellence for Business."
+  },
+  "categories": [
+    {
+      "id": "cat-kitchen",
+      "slug": "kitchen-appliances",
+      "name": "Kitchen & Appliances",
+      "description": "Reliable appliances for everyday living.",
+      "hidden": false,
+      "sort_order": 0,
+      "fields": [],
+      "image_file": "blender-1.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-blender",
+      "category_id": "cat-kitchen",
+      "name": "Glass Jug Blender",
+      "description": "Stainless steel base with 1.5L glass jar.",
+      "price": 85000,
+      "status": "available",
+      "details": {},
+      "featured": true
+    }
+  ],
+  "productImages": [
+    {
+      "product_id": "prod-blender",
+      "file": "blender-1.jpg",
+      "sort_order": 0,
+      "is_main": true
+    }
+  ],
+  "accounts": [
+    {
+      "email": "admin@example.com",
+      "role": "admin",
+      "active": true
+    }
+  ]
+}
