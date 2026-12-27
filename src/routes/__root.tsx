@@ -17,6 +17,7 @@ import { CartProvider } from "../lib/cart";
 import { catalogQueryOptions } from "../lib/catalog-query";
 import { CustomerAuthProvider } from "../lib/customer-auth";
 import { StoreProvider } from "../lib/store";
+import { THEME_INIT_SCRIPT, ThemeProvider } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -123,9 +124,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
         {children}
@@ -148,15 +150,17 @@ function RootComponent() {
 function CatalogShell() {
   const { data: catalog } = useSuspenseQuery(catalogQueryOptions);
   return (
-    <StoreProvider catalog={catalog}>
-      <CustomerAuthProvider>
-        <CartProvider>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-          <CustomerAuthDialog />
-          <Toaster />
-        </CartProvider>
-      </CustomerAuthProvider>
-    </StoreProvider>
+    <ThemeProvider>
+      <StoreProvider catalog={catalog}>
+        <CustomerAuthProvider>
+          <CartProvider>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+            <CustomerAuthDialog />
+            <Toaster />
+          </CartProvider>
+        </CustomerAuthProvider>
+      </StoreProvider>
+    </ThemeProvider>
   );
 }

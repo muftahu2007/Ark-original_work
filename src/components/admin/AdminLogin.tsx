@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { supabase } from "@/integrations/supabase/client";
 import { recordFailedLogin, setupFirstAdmin } from "@/lib/accounts.functions";
 import { staffAccessQuery } from "@/lib/admin";
@@ -158,8 +159,7 @@ export function AdminLogin({ notice }: { notice?: string | undefined }) {
           </label>
           <label className="form-field">
             <span>Password</span>
-            <input
-              type="password"
+            <PasswordInput
               autoComplete={isSetup ? "new-password" : "current-password"}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -170,8 +170,7 @@ export function AdminLogin({ notice }: { notice?: string | undefined }) {
           {isSetup && (
             <label className="form-field">
               <span>Repeat password</span>
-              <input
-                type="password"
+              <PasswordInput
                 autoComplete="new-password"
                 value={confirm}
                 onChange={(event) => setConfirm(event.target.value)}

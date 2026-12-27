@@ -921,9 +921,20 @@ function ProductEditor({
         </div>
         {currentCategory?.fields.map((field) => (
           <div className="form-field" key={field.id}>
-            <span>
-              {field.label}
-              {field.required ? " *" : ""}
+            <span className="field-label-row">
+              <span>
+                {field.label}
+                {field.required ? " *" : <span className="field-optional-tag"> (Optional)</span>}
+              </span>
+              {!field.required && field.type === "choice" && draft.details[field.label] && (
+                <button
+                  type="button"
+                  className="clear-filters-link"
+                  onClick={() => updateDetail(field.label, "")}
+                >
+                  Clear
+                </button>
+              )}
             </span>
             {field.type === "choice" && field.options.length ? (
               <Select
@@ -931,7 +942,13 @@ function ProductEditor({
                 onValueChange={(value) => updateDetail(field.label, value)}
               >
                 <SelectTrigger aria-label={field.label}>
-                  <SelectValue placeholder={`Choose ${field.label.toLowerCase()}`} />
+                  <SelectValue
+                    placeholder={
+                      field.required
+                        ? `Choose ${field.label.toLowerCase()}`
+                        : `Choose ${field.label.toLowerCase()} (optional)`
+                    }
+                  />
                 </SelectTrigger>
                 <SelectContent>
                   {field.options.map((option) => (
@@ -945,6 +962,7 @@ function ProductEditor({
               <input
                 aria-label={field.label}
                 required={field.required}
+                placeholder={field.required ? undefined : "Optional"}
                 type={field.type === "number" ? "number" : "text"}
                 value={draft.details[field.label] ?? ""}
                 onChange={(event) => updateDetail(field.label, event.target.value)}

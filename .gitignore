@@ -22,7 +22,20 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.dev.vars.*
 .wrangler-secrets-*.json
+
+# Secrets & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Supabase temp
+supabase/.temp/
+
+# Test coverage
+coverage/
 
 # Editor directories and files
 .vscode/*

@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { supabase } from "@/integrations/supabase/client";
 import { useCustomerAuth } from "@/lib/customer-auth";
 
@@ -202,8 +203,7 @@ export function CustomerAuthDialog() {
           </label>
           <label className="form-field">
             <span>Password</span>
-            <input
-              type="password"
+            <PasswordInput
               autoComplete={dialogMode === "signup" ? "new-password" : "current-password"}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -214,8 +214,7 @@ export function CustomerAuthDialog() {
           {dialogMode === "signup" && (
             <label className="form-field">
               <span>Repeat password</span>
-              <input
-                type="password"
+              <PasswordInput
                 autoComplete="new-password"
                 value={confirm}
                 onChange={(event) => setConfirm(event.target.value)}

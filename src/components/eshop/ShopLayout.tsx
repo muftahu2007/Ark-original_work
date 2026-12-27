@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,10 +8,12 @@ import {
   LogOut,
   Menu,
   MessageCircle,
+  Moon,
   Search,
   ShieldCheck,
   ShoppingCart,
   Sparkles,
+  Sun,
   User,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -30,6 +32,7 @@ import { getClientAppSurface } from "@/lib/app-surface";
 import { formatNaira, generalChatUrl } from "@/lib/catalog";
 import { useCustomerAuth } from "@/lib/customer-auth";
 import { useStore, type Category, type Product } from "@/lib/store";
+import { useTheme } from "@/lib/theme";
 
 export function BrandWordmark() {
   const { settings } = useStore();
@@ -57,18 +60,7 @@ export function SiteHeader({ initialQuery: _initialQuery }: { initialQuery?: str
         <div className="content-width header-top">
           <BrandWordmark />
           <div className="header-actions">
-            {hasWhatsapp && (
-              <a
-                className="header-contact"
-                href={generalChatUrl(settings)}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Chat with us on WhatsApp"
-              >
-                <MessageCircle size={17} aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
-            )}
+            <ThemeToggleButton />
             <Link className="header-search-link" to="/search" aria-label="Search the collection">
               <Search size={18} aria-hidden="true" />
             </Link>
@@ -201,6 +193,29 @@ export function SiteHeader({ initialQuery: _initialQuery }: { initialQuery?: str
         </div>
       </header>
     </>
+  );
+}
+
+function ThemeToggleButton() {
+  const { theme, toggleTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted && theme === "dark";
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle-button"
+      onClick={toggleTheme}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+    </button>
   );
 }
 
